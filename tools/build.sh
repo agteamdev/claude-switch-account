@@ -31,7 +31,7 @@ mkdir -p dist
 for target in chrome firefox; do
   dir="dist/${target}-mv3"
   mkdir -p "$dir"
-  cp -R background.js popup.html popup.css popup.js _locales icons "$dir/"
+  cp -R background.js popup.html popup.css popup.js theme.js _locales icons "$dir/"
   find "$dir" -name '.DS_Store' -delete
 
   # Each browser gets only the manifest keys it understands.

@@ -386,4 +386,63 @@ listEl.addEventListener("dragend", async () => {
   });
 });
 
+/* ----------------------------------------------------------------- theme --- */
+
+const THEME_MODES = ["auto", "light", "dark"];
+const themeBtn = $("theme");
+let themeMode = "auto";
+try {
+  const saved = localStorage.getItem("cmc-theme");
+  if (saved === "light" || saved === "dark") themeMode = saved;
+} catch {
+  // storage unavailable: automatic
+}
+
+/** Small inline icon (built with the DOM, no innerHTML): half circle = auto, sun = light, moon = dark. */
+function themeIcon(mode) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: "14", height: "14", "aria-hidden": "true" })) {
+    svg.setAttribute(k, v);
+  }
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  };
+  const line = { fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "round" };
+  if (mode === "auto") {
+    add("circle", { cx: "8", cy: "8", r: "5.5", ...line });
+    add("path", { d: "M8 2.5a5.5 5.5 0 0 0 0 11z", fill: "currentColor" });
+  } else if (mode === "light") {
+    add("circle", { cx: "8", cy: "8", r: "2.8", ...line });
+    add("path", { d: "M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M3.4 12.6l1.2-1.2M11.4 4.6l1.2-1.2", ...line });
+  } else {
+    add("path", { d: "M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z", fill: "currentColor" });
+  }
+  return svg;
+}
+
+function applyTheme() {
+  if (themeMode === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = themeMode;
+  const label = t(`titleTheme${themeMode[0].toUpperCase()}${themeMode.slice(1)}`);
+  themeBtn.replaceChildren(themeIcon(themeMode));
+  themeBtn.title = label;
+  themeBtn.setAttribute("aria-label", label);
+}
+
+themeBtn.addEventListener("click", () => {
+  themeMode = THEME_MODES[(THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length];
+  try {
+    if (themeMode === "auto") localStorage.removeItem("cmc-theme");
+    else localStorage.setItem("cmc-theme", themeMode);
+  } catch {
+    // not persisted, still applied for this session
+  }
+  applyTheme();
+});
+
+applyTheme();
+
 load().catch((err) => notify(err.message));

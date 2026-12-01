@@ -4,10 +4,15 @@ Browser extension (Manifest V3) to keep **several claude.ai accounts** side by s
 
 [![build](https://github.com/agteamdev/claude-switch-account/actions/workflows/build.yml/badge.svg)](https://github.com/agteamdev/claude-switch-account/actions/workflows/build.yml)
 
+**Install:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/private-switcher-for-claude/) · [Chrome, Brave, Edge and other releases](https://github.com/agteamdev/claude-switch-account/releases)
+
 Based on [claude-switch-account](https://github.com/Smeagolworms4/claude-switch-account) by Smeagolworms4 (MIT). Unofficial, not affiliated with Anthropic.
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="The extension popup listing four saved accounts, with the active one highlighted" width="380">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" alt="The extension popup listing four saved accounts, with the active one highlighted" width="380">
+  </picture>
 </p>
 
 ---
@@ -31,9 +36,8 @@ Download the zip for your browser from [Releases](https://github.com/agteamdev/c
 | Browser | File | How to load |
 | --- | --- | --- |
 | Chrome, Brave, Edge | `…-chrome.zip` | Unzip it, open `chrome://extensions` (or `brave://extensions`, `edge://extensions`), enable **Developer mode**, **Load unpacked** → the unzipped folder |
-| Firefox 140+ | `…-firefox.zip` | Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick the zip (or the unzipped `manifest.json`); it stays until Firefox restarts |
-
-A permanent install in regular Firefox needs a signed build, i.e. the addons.mozilla.org listing.
+| Firefox 140+ | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/private-switcher-for-claude/) | Click **Add to Firefox** (recommended: signed, updates automatically) |
+| Firefox 140+ (manual) | `…-firefox.zip` | Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick the zip (or the unzipped `manifest.json`); it stays until Firefox restarts |
 
 ### From source
 
@@ -54,6 +58,7 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | **↻ Refresh active account** | Re-saves the active account's cookies (handy after re-authenticating) |
 | **✎ / 🗑** | Rename / delete a profile |
 | **Drag an account** | Reorder the list; the order is saved |
+| **◐ / ☀ / ☾** (header) | Theme: automatic (follows the system), light or dark; click to cycle |
 | **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox, Import opens in a tab |
 
 ### Adding a second account
@@ -63,11 +68,13 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 3. **＋ Save current session**.
 4. Both accounts now sit in the list; one click switches between them.
 
-## Languages
+## Languages and theme
 
 UI translated through `chrome.i18n`, auto-selected from the browser language:
 
 🇬🇧 English (default) · 🇫🇷 Français · 🇩🇪 Deutsch · 🇪🇸 Español · 🇮🇹 Italiano · 🇵🇹 Português · 🇺🇦 Українська · 🇷🇺 Русский
+
+The popup follows the system light / dark theme (`prefers-color-scheme`). If your browser is set differently from the system, the button in the popup header switches between automatic, light and dark.
 
 Adding a language = copy `_locales/en/messages.json` to `_locales/<code>/messages.json`. CI enforces that every locale carries exactly the same keys.
 
@@ -77,6 +84,7 @@ Adding a language = copy `_locales/en/messages.json` to `_locales/<code>/message
 manifest.json                 # MV3, cookies/storage/tabs permissions
 background.js                 # service worker: cookie snapshot / clear / restore, export / import
 popup.html/.css/.js           # account list UI
+theme.js                      # applies the saved light/dark choice before the first paint
 _locales/<lang>/              # translations
 icons/                        # extension icons
 tools/build.sh                # builds dist/: Chrome and Firefox packages + sources

@@ -188,5 +188,14 @@
         "content": "$1"
       }
     }
+  },
+  "titleThemeAuto": {
+    "message": "Tema: automático (sigue al sistema)"
+  },
+  "titleThemeLight": {
+    "message": "Tema: claro"
+  },
+  "titleThemeDark": {
+    "message": "Tema: oscuro"
   }
 }

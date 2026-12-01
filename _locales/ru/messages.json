@@ -188,5 +188,14 @@
         "content": "$1"
       }
     }
+  },
+  "titleThemeAuto": {
+    "message": "Тема: автоматическая (как в системе)"
+  },
+  "titleThemeLight": {
+    "message": "Тема: светлая"
+  },
+  "titleThemeDark": {
+    "message": "Тема: тёмная"
   }
 }
