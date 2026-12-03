@@ -1,17 +1,17 @@
 :root {
-  /* neutral dark greys, like the dark Brave / Chromium browser UI */
+  /* greys sampled from the dark Brave browser UI: frame #1f1e23, toolbar #39383b */
   --bg: #1f1e23;
-  --panel: #28272b;
-  --panel-hover: #323135;
-  --text: #f1f3f4;
-  --muted: #a9a8ac;
+  --panel: #39383b;
+  --panel-hover: #434246;
+  --text: #ffffff;
+  --muted: #c4c3c7;
   --accent: #d97757;
   --accent-hover: #e08a6d;
   --on-accent: #1f1e23;
-  --border: #3a393d;
-  --border-hover: #5c5c5c;
-  --active-bg: #2e2522;
-  --icon-hover: #39383b;
+  --border: #4d4c50;
+  --border-hover: #6e6d72;
+  --active-bg: #33282a;
+  --icon-hover: #4d4c50;
   --warn-bg: #3a2a24;
   --warn-border: #5c3a2c;
   --warn-text: #f3c9b6;
