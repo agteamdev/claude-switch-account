@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Renombrar"
-  },
   "titleRemove": {
     "message": "Eliminar"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Nombre de la cuenta:"
   },
   "confirmRemove": {
     "message": "¿Eliminar «$NAME$»? Se perderá la sesión guardada.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Tema: oscuro"
+  },
+  "titleEdit": {
+    "message": "Editar perfil"
+  },
+  "labelName": {
+    "message": "Nombre"
+  },
+  "labelColor": {
+    "message": "Color"
+  },
+  "btnSave": {
+    "message": "Guardar"
+  },
+  "btnDelete": {
+    "message": "Eliminar"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Eliminar todos"
+  },
+  "titleRemoveAll": {
+    "message": "Eliminar todos los perfiles"
+  },
+  "confirmRemoveAll": {
+    "message": "¿Eliminar los $N$ perfiles guardados? Las sesiones guardadas se perderán. Tu sesión actual de claude.ai en el navegador no se verá afectada.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "Todos los perfiles eliminados."
+  },
+  "errInvalidProfile": {
+    "message": "Escribe un nombre (máximo 60 caracteres) y elige un color válido."
+  },
+  "titleExportPlain": {
+    "message": "Exportar sin contraseña"
   }
 }

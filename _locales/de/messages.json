@@ -22,7 +22,7 @@
     "message": "＋ Aktuelle Sitzung speichern"
   },
   "btnRefresh": {
-    "message": "↻ Aktives Konto aktualisieren"
+    "message": "↻ Aktives Konto erneuern"
   },
   "btnFresh": {
     "message": "⇥ Neue Anmeldung"
@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Umbenennen"
-  },
   "titleRemove": {
     "message": "Löschen"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Kontoname:"
   },
   "confirmRemove": {
     "message": "„$NAME$“ löschen? Die gespeicherte Sitzung geht verloren.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Design: dunkel"
+  },
+  "titleEdit": {
+    "message": "Profil bearbeiten"
+  },
+  "labelName": {
+    "message": "Name"
+  },
+  "labelColor": {
+    "message": "Farbe"
+  },
+  "btnSave": {
+    "message": "Speichern"
+  },
+  "btnDelete": {
+    "message": "Löschen"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Alle löschen"
+  },
+  "titleRemoveAll": {
+    "message": "Alle Profile löschen"
+  },
+  "confirmRemoveAll": {
+    "message": "Alle $N$ gespeicherten Profile löschen? Die gespeicherten Sitzungen gehen verloren. Deine aktuelle claude.ai-Anmeldung im Browser bleibt unberührt.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "Alle Profile gelöscht."
+  },
+  "errInvalidProfile": {
+    "message": "Gib einen Namen (max. 60 Zeichen) ein und wähle eine gültige Farbe."
+  },
+  "titleExportPlain": {
+    "message": "Ohne Passwort exportieren"
   }
 }

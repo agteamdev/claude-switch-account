@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Renommer"
-  },
   "titleRemove": {
     "message": "Supprimer"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Nom du compte :"
   },
   "confirmRemove": {
     "message": "Supprimer « $NAME$ » ? La session enregistrée sera perdue.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Thème : sombre"
+  },
+  "titleEdit": {
+    "message": "Modifier le profil"
+  },
+  "labelName": {
+    "message": "Nom"
+  },
+  "labelColor": {
+    "message": "Couleur"
+  },
+  "btnSave": {
+    "message": "Enregistrer"
+  },
+  "btnDelete": {
+    "message": "Supprimer"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Tout supprimer"
+  },
+  "titleRemoveAll": {
+    "message": "Supprimer tous les profils"
+  },
+  "confirmRemoveAll": {
+    "message": "Supprimer les $N$ profils enregistrés ? Les sessions enregistrées seront perdues. Votre connexion actuelle à claude.ai dans le navigateur n'est pas touchée.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "Tous les profils ont été supprimés."
+  },
+  "errInvalidProfile": {
+    "message": "Saisissez un nom (60 caractères maximum) et choisissez une couleur valide."
+  },
+  "titleExportPlain": {
+    "message": "Exporter sans mot de passe"
   }
 }

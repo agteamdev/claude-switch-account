@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Переименовать"
-  },
   "titleRemove": {
     "message": "Удалить"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Название аккаунта:"
   },
   "confirmRemove": {
     "message": "Удалить «$NAME$»? Сохранённый сеанс будет потерян.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Тема: тёмная"
+  },
+  "titleEdit": {
+    "message": "Изменить профиль"
+  },
+  "labelName": {
+    "message": "Название"
+  },
+  "labelColor": {
+    "message": "Цвет"
+  },
+  "btnSave": {
+    "message": "Сохранить"
+  },
+  "btnDelete": {
+    "message": "Удалить"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Удалить все"
+  },
+  "titleRemoveAll": {
+    "message": "Удалить все профили"
+  },
+  "confirmRemoveAll": {
+    "message": "Удалить все сохранённые профили ($N$)? Сохранённые сеансы будут потеряны. Ваш текущий вход в claude.ai в браузере не изменится.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "Все профили удалены."
+  },
+  "errInvalidProfile": {
+    "message": "Введите название (до 60 символов) и выберите корректный цвет."
+  },
+  "titleExportPlain": {
+    "message": "Экспорт без пароля"
   }
 }

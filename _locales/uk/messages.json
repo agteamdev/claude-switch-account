@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Перейменувати"
-  },
   "titleRemove": {
     "message": "Видалити"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Назва акаунта:"
   },
   "confirmRemove": {
     "message": "Видалити «$NAME$»? Збережений сеанс буде втрачено.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Тема: темна"
+  },
+  "titleEdit": {
+    "message": "Редагувати профіль"
+  },
+  "labelName": {
+    "message": "Назва"
+  },
+  "labelColor": {
+    "message": "Колір"
+  },
+  "btnSave": {
+    "message": "Зберегти"
+  },
+  "btnDelete": {
+    "message": "Видалити"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Видалити всі"
+  },
+  "titleRemoveAll": {
+    "message": "Видалити всі профілі"
+  },
+  "confirmRemoveAll": {
+    "message": "Видалити всі збережені профілі ($N$)? Збережені сеанси буде втрачено. Ваш поточний вхід у claude.ai в браузері не зміниться.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "Усі профілі видалено."
+  },
+  "errInvalidProfile": {
+    "message": "Введіть назву (до 60 символів) і виберіть коректний колір."
+  },
+  "titleExportPlain": {
+    "message": "Експорт без пароля"
   }
 }

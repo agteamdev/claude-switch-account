@@ -37,7 +37,7 @@ function notify(message, ok = false) {
 }
 
 function initials(account) {
-  const source = account.name || account.label || account.email || "?";
+  const source = account.label || account.name || account.email || "?";
   return source
     .split(/[\s@._-]+/)
     .filter(Boolean)
@@ -60,6 +60,7 @@ function subtitle(account) {
 function render(state) {
   listEl.replaceChildren();
   emptyEl.hidden = state.accounts.length > 0;
+  $("remove-all").hidden = state.accounts.length === 0;
 
   for (const account of state.accounts) {
     const isActive = account.id === state.activeId;
@@ -77,7 +78,7 @@ function render(state) {
     info.className = "info";
     const name = document.createElement("div");
     name.className = "name";
-    name.textContent = account.name || account.label;
+    name.textContent = account.label || account.name;
     const sub = document.createElement("div");
     sub.className = "sub";
     sub.textContent = subtitle(account);
@@ -89,11 +90,15 @@ function render(state) {
     const renameBtn = document.createElement("button");
     renameBtn.className = "icon-btn";
     renameBtn.textContent = "✎";
-    renameBtn.title = t("titleRename");
+    renameBtn.title = t("titleEdit");
     renameBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
-      const label = prompt(t("promptRename"), account.label);
-      if (label?.trim()) await run(() => send("rename", { id: account.id, label: label.trim() }));
+      const result = await openModal({
+        title: t("titleEdit"),
+        okLabel: t("btnSave"),
+        edit: { name: account.label || account.name || "", color: account.color }
+      });
+      if (result) await run(() => send("update", { id: account.id, label: result.name, color: result.color }));
     });
 
     const removeBtn = document.createElement("button");
@@ -102,9 +107,13 @@ function render(state) {
     removeBtn.title = t("titleRemove");
     removeBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
-      if (confirm(t("confirmRemove", account.label))) {
-        await run(() => send("remove", { id: account.id }));
-      }
+      const ok = await openModal({
+        title: t("titleRemove"),
+        text: t("confirmRemove", account.label || account.name),
+        okLabel: t("btnDelete"),
+        danger: true
+      });
+      if (ok) await run(() => send("remove", { id: account.id }));
     });
 
     actions.append(renameBtn, removeBtn);
@@ -274,7 +283,15 @@ $("export").addEventListener("click", async () => {
   const password = await askPassword({ label: t("pwExportLabel"), repeat: true });
   if (password === null) return;
   // Without a password the file holds the cookies in plain text: make that a conscious choice.
-  if (!password && !confirm(t("confirmExport"))) return;
+  if (!password) {
+    const proceed = await openModal({
+      title: t("titleExportPlain"),
+      text: t("confirmExport"),
+      okLabel: t("btnOk"),
+      danger: true
+    });
+    if (!proceed) return;
+  }
 
   await run(async () => {
     const data = await send("exportAccounts", { password });
@@ -383,6 +400,143 @@ listEl.addEventListener("dragend", async () => {
       await load(); // put the list back in sync with what is actually saved
       throw err;
     }
+  });
+});
+
+/* --------------------------------------------------------------- dialogs --- */
+
+// Native confirm() / prompt() are unreliable in extension popups (Firefox may show nothing and
+// freeze the popup), so confirmations and the edit form are drawn inside the popup itself.
+
+const PROFILE_COLORS = [
+  "#d97757", "#c2687f", "#c9a227", "#5fa87c",
+  "#4f8fc0", "#6a9fb5", "#8a7bbd", "#a2795d"
+];
+
+const modalEl = $("modal");
+const modalName = $("modal-name");
+let modalResolve = null;
+let modalEdit = false;
+let modalColor = null;
+let modalOpener = null;
+
+function renderSwatches() {
+  const box = $("modal-colors");
+  box.replaceChildren();
+  const colors = PROFILE_COLORS.includes(modalColor) || !modalColor ? PROFILE_COLORS : [modalColor, ...PROFILE_COLORS];
+  for (const color of colors) {
+    const swatch = document.createElement("button");
+    swatch.type = "button";
+    swatch.className = "swatch";
+    swatch.style.background = color;
+    swatch.setAttribute("role", "radio");
+    swatch.setAttribute("aria-checked", String(color === modalColor));
+    swatch.setAttribute("aria-label", `${t("labelColor")} ${color}`);
+    swatch.addEventListener("click", () => {
+      modalColor = color;
+      renderSwatches();
+      box.querySelector('[aria-checked="true"]')?.focus();
+    });
+    box.append(swatch);
+  }
+}
+
+/**
+ * Shows the dialog. Resolves with true (confirmed), { name, color } (edit form) or null (cancelled).
+ * Confirmations focus "Cancel" first so a stray Enter never deletes anything.
+ */
+function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
+  if (modalResolve) closeModal(null);
+  modalOpener = document.activeElement;
+  $("modal-title").textContent = title;
+  const textEl = $("modal-text");
+  textEl.textContent = text;
+  textEl.hidden = !text;
+
+  modalEdit = Boolean(edit);
+  $("modal-fields").hidden = !edit;
+  if (edit) {
+    modalName.value = edit.name;
+    modalName.classList.remove("invalid");
+    modalColor = edit.color || PROFILE_COLORS[0];
+    renderSwatches();
+  }
+
+  const ok = $("modal-ok");
+  ok.textContent = okLabel;
+  ok.classList.toggle("danger", danger);
+  ok.classList.toggle("primary", !danger);
+
+  modalEl.hidden = false;
+  (edit ? modalName : $("modal-cancel")).focus();
+  if (edit) modalName.select();
+  return new Promise((resolve) => {
+    modalResolve = resolve;
+  });
+}
+
+function closeModal(value) {
+  modalEl.hidden = true;
+  const resolve = modalResolve;
+  modalResolve = null;
+  resolve?.(value);
+  modalOpener?.focus?.();
+}
+
+$("modal-ok").addEventListener("click", () => {
+  if (!modalEdit) return closeModal(true);
+  const name = modalName.value.trim();
+  if (!name) {
+    modalName.classList.add("invalid");
+    modalName.focus();
+    return;
+  }
+  closeModal({ name, color: modalColor });
+});
+
+$("modal-cancel").addEventListener("click", () => closeModal(null));
+
+modalEl.addEventListener("click", (e) => {
+  if (e.target === modalEl) closeModal(null); // click on the dimmed background
+});
+
+modalEl.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    closeModal(null);
+  } else if (e.key === "Enter" && e.target === modalName) {
+    e.preventDefault();
+    $("modal-ok").click();
+  } else if (e.key === "Tab") {
+    // keep the focus inside the dialog
+    const focusable = [...modalEl.querySelectorAll("input, button")].filter((el) => !el.closest("[hidden]"));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+$("remove-all").addEventListener("click", async () => {
+  if (busy) return;
+  const count = listEl.children.length;
+  const ok = await openModal({
+    title: t("titleRemoveAll"),
+    text: t("confirmRemoveAll", count),
+    okLabel: t("btnDelete"),
+    danger: true
+  });
+  if (!ok) return;
+  await run(async () => {
+    const state = await send("removeAll");
+    notify(t("okRemovedAll"), true);
+    return state;
   });
 });
 

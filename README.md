@@ -56,7 +56,9 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | **Click an account** | Switches to it and reloads claude.ai tabs |
 | **⇥ New login** | Clears the session without deleting profiles — to add another account |
 | **↻ Refresh active account** | Re-saves the active account's cookies (handy after re-authenticating) |
-| **✎ / 🗑** | Rename / delete a profile |
+| **✎** | Edit a profile: name and color |
+| **🗑** | Remove a profile (asks for confirmation) |
+| **🗑 Remove all** | Remove every saved profile (asks for confirmation; your current claude.ai login is not affected) |
 | **Drag an account** | Reorder the list; the order is saved |
 | **◐ / ☀ / ☾** (header) | Theme: automatic (follows the system), light or dark; click to cycle |
 | **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox, Import opens in a tab |

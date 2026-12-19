@@ -37,6 +37,7 @@
         <button id="import" class="ghost small" data-i18n="btnImport"></button>
         <button id="export" class="ghost small" data-i18n="btnExport"></button>
       </div>
+      <button id="remove-all" class="ghost small" data-i18n="btnDeleteAll" hidden></button>
       <input id="import-file" type="file" accept="application/json,.json" hidden />
     </footer>
 
@@ -49,6 +50,23 @@
         <button id="pw-ok" class="primary small" data-i18n="btnOk"></button>
       </div>
     </section>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+        <div id="modal-fields" hidden>
+          <label for="modal-name" data-i18n="labelName"></label>
+          <input id="modal-name" type="text" maxlength="60" autocomplete="off" />
+          <span id="modal-color-label" class="field-label" data-i18n="labelColor"></span>
+          <div id="modal-colors" class="swatches" role="radiogroup" aria-labelledby="modal-color-label"></div>
+        </div>
+        <div class="row">
+          <button id="modal-cancel" class="ghost small" data-i18n="btnCancel"></button>
+          <button id="modal-ok" class="primary small"></button>
+        </div>
+      </div>
+    </div>
 
     <script src="popup.js"></script>
   </body>

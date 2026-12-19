@@ -246,10 +246,17 @@ async function refreshActive() {
   return setState(state);
 }
 
-async function renameAccount(id, label) {
+/** Changes the name and (optionally) the color shown for a profile. */
+async function updateAccount(id, { label, color }) {
+  const name = typeof label === "string" ? label.trim() : "";
+  const validColor = color === undefined || /^#[0-9a-f]{6}$/i.test(color);
+  if (!name || name.length > 60 || !validColor) throw new Error(t("errInvalidProfile"));
+
   const state = await getState();
   const account = state.accounts.find((a) => a.id === id);
-  if (account) account.label = label;
+  if (!account) throw new Error(t("errNotFound"));
+  account.label = name;
+  if (color) account.color = color.toLowerCase();
   return setState(state);
 }
 
@@ -257,6 +264,14 @@ async function removeAccount(id) {
   const state = await getState();
   state.accounts = state.accounts.filter((a) => a.id !== id);
   if (state.activeId === id) state.activeId = null;
+  return setState(state);
+}
+
+/** Deletes every saved profile. The browser's own claude.ai login is left alone. */
+async function removeAllAccounts() {
+  const state = await getState();
+  state.accounts = [];
+  state.activeId = null;
   return setState(state);
 }
 
@@ -517,8 +532,9 @@ const HANDLERS = {
   switchTo: ({ id }) => switchTo(id),
   freshSession: () => startFreshSession(),
   refreshActive: () => refreshActive(),
-  rename: ({ id, label }) => renameAccount(id, label),
+  update: ({ id, label, color }) => updateAccount(id, { label, color }),
   remove: ({ id }) => removeAccount(id),
+  removeAll: () => removeAllAccounts(),
   openClaude: () => openClaude()
 };
 

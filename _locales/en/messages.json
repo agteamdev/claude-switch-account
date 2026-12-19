@@ -41,9 +41,6 @@
       }
     }
   },
-  "titleRename": {
-    "message": "Rename"
-  },
   "titleRemove": {
     "message": "Remove"
   },
@@ -54,9 +51,6 @@
         "content": "$1"
       }
     }
-  },
-  "promptRename": {
-    "message": "Account name:"
   },
   "confirmRemove": {
     "message": "Remove “$NAME$”? The saved session will be lost.",
@@ -197,5 +191,43 @@
   },
   "titleThemeDark": {
     "message": "Theme: dark"
+  },
+  "titleEdit": {
+    "message": "Edit profile"
+  },
+  "labelName": {
+    "message": "Name"
+  },
+  "labelColor": {
+    "message": "Color"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "btnDelete": {
+    "message": "Remove"
+  },
+  "btnDeleteAll": {
+    "message": "🗑 Remove all"
+  },
+  "titleRemoveAll": {
+    "message": "Remove all profiles"
+  },
+  "confirmRemoveAll": {
+    "message": "Remove all $N$ saved profiles? The saved sessions will be lost. Your current claude.ai login in the browser is not affected.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "okRemovedAll": {
+    "message": "All profiles removed."
+  },
+  "errInvalidProfile": {
+    "message": "Enter a name (up to 60 characters) and pick a valid color."
+  },
+  "titleExportPlain": {
+    "message": "Export without a password"
   }
 }
