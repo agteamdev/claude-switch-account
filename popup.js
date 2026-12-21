@@ -127,12 +127,7 @@ function render(state) {
 
     li.append(avatar, info);
 
-    if (isActive) {
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = t("badgeActive");
-      li.append(badge);
-    } else {
+    if (!isActive) {
       li.addEventListener("click", () =>
         run(async () => {
           const next = await send("switchTo", { id: account.id });
@@ -143,6 +138,15 @@ function render(state) {
     }
 
     li.append(actions);
+
+    if (isActive) {
+      // last, so the badge sits at the right edge; the (hover-only) buttons appear to its left
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = t("badgeActive");
+      li.append(badge);
+    }
+
     listEl.append(li);
   }
 }
