@@ -153,22 +153,25 @@ h1 {
 }
 
 .item {
+  --profile: var(--accent); /* the profile color, set from popup.js */
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 8px 9px;
   border: 1px solid var(--border);
+  border-left: 5px solid var(--profile);
   border-radius: 9px;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--profile) 14%, var(--panel));
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
 }
 
-.item:hover { background: var(--panel-hover); }
+.item:hover { background: color-mix(in srgb, var(--profile) 14%, var(--panel-hover)); }
 
 .item.active {
   border-color: var(--accent);
-  background: var(--active-bg);
+  border-left-color: var(--profile);
+  background: color-mix(in srgb, var(--profile) 14%, var(--active-bg));
   cursor: default;
 }
 
@@ -210,6 +213,7 @@ h1 {
   border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 1px 6px;
+  background: var(--bg); /* readable on a plate of any color */
 }
 
 .actions {

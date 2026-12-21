@@ -56,7 +56,7 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | **Click an account** | Switches to it and reloads claude.ai tabs |
 | **⇥ New login** | Clears the session without deleting profiles — to add another account |
 | **↻ Refresh active account** | Re-saves the active account's cookies (handy after re-authenticating) |
-| **✎** | Edit a profile: name and color |
+| **✎** | Edit a profile: name and color (the color tints the whole profile card) |
 | **🗑** | Remove a profile (asks for confirmation) |
 | **🗑 Remove all** | Remove every saved profile (asks for confirmation; your current claude.ai login is not affected) |
 | **Drag an account** | Reorder the list; the order is saved |

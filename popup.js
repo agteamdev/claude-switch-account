@@ -67,6 +67,7 @@ function render(state) {
 
     const li = document.createElement("li");
     li.className = `item${isActive ? " active" : ""}`;
+    li.style.setProperty("--profile", account.color || "#d97757");
     li.title = isActive ? t("titleActive") : t("titleSwitch", account.label);
 
     const avatar = document.createElement("div");
