@@ -46,10 +46,15 @@ function initials(account) {
     .join("");
 }
 
+/** A personal workspace is named "<e-mail>'s Organization": it only repeats the e-mail, so it is not shown. */
+function orgRepeatsEmail(account) {
+  return Boolean(account.org && account.email && account.org.toLowerCase().includes(account.email.toLowerCase()));
+}
+
 function subtitle(account) {
   const bits = [];
   if (account.email && account.email !== account.label) bits.push(account.email);
-  if (account.org && account.org !== account.name) bits.push(account.org);
+  if (account.org && account.org !== account.name && !orgRepeatsEmail(account)) bits.push(account.org);
   if (!bits.length && account.savedAt) {
     const date = new Date(account.savedAt).toLocaleDateString(chrome.i18n.getUILanguage());
     bits.push(t("savedOn", date));

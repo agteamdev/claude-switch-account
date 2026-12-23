@@ -169,8 +169,9 @@ h1 {
 .item:hover { background: color-mix(in srgb, var(--profile) 14%, var(--panel-hover)); }
 
 .item.active {
-  border-color: var(--accent);
-  border-left-color: var(--profile);
+  border: 1px solid var(--accent); /* a complete outline, left side included */
+  padding-left: 13px; /* 1px outline + 13px = the 5px stripe + 9px padding of the other rows */
+  box-shadow: inset 5px 0 0 var(--profile); /* the profile color stripe, inside the outline */
   background: color-mix(in srgb, var(--profile) 14%, var(--active-bg));
   cursor: default;
 }
