@@ -169,10 +169,11 @@ h1 {
 .item:hover { background: color-mix(in srgb, var(--profile) 14%, var(--panel-hover)); }
 
 .item.active {
-  border: 1px solid var(--accent); /* a complete outline, left side included */
+  /* The active profile is highlighted as a whole (outline and fill in the accent color);
+     its own color stays on the avatar. */
+  border: 1px solid var(--accent);
   padding-left: 13px; /* 1px outline + 13px = the 5px stripe + 9px padding of the other rows */
-  box-shadow: inset 5px 0 0 var(--profile); /* the profile color stripe, inside the outline */
-  background: color-mix(in srgb, var(--profile) 14%, var(--active-bg));
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel));
   cursor: default;
 }
 

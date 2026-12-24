@@ -23,7 +23,7 @@ claude.ai authentication lives in cookies (`sessionKey` chief among them). The e
 
 1. **snapshots** every `claude.ai` / `anthropic.com` cookie into a profile;
 2. fetches the account **name and e-mail** from the claude.ai API to label it automatically;
-3. on switching: re-saves the current session (the `sessionKey` rotates), clears the jar, restores the target profile's cookies, then reloads any open claude.ai tab.
+3. on switching: re-saves the current session (the `sessionKey` rotates), clears the jar, restores the target profile's cookies, then sends any open claude.ai tab to a new chat (a chat belongs to one account, so the old one would not open).
 
 Everything stays **local** in `chrome.storage.local`. No server, no telemetry, no passwords — only the cookies your browser already holds.
 
@@ -53,7 +53,7 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | Action | Effect |
 | --- | --- |
 | **＋ Save current session** | Adds the logged-in account to the list (name + e-mail detected automatically) |
-| **Click an account** | Switches to it and reloads claude.ai tabs |
+| **Click an account** | Switches to it; open claude.ai tabs go to a new chat |
 | **⇥ New login** | Clears the session without deleting profiles — to add another account |
 | **↻ Refresh active account** | Re-saves the active account's cookies (handy after re-authenticating) |
 | **✎** | Edit a profile: name and color (the color tints the whole profile card) |

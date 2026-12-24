@@ -215,7 +215,7 @@ async function switchTo(id) {
 
   state.activeId = id;
   await setState(state);
-  await reloadClaudeTabs();
+  await sendClaudeTabsToNewChat();
   return state;
 }
 
@@ -228,7 +228,7 @@ async function startFreshSession() {
   await clearCookies();
   state.activeId = null;
   await setState(state);
-  await reloadClaudeTabs();
+  await sendClaudeTabsToNewChat();
   return state;
 }
 
@@ -275,9 +275,22 @@ async function removeAllAccounts() {
   return setState(state);
 }
 
-async function reloadClaudeTabs() {
+const NEW_CHAT_URL = "https://claude.ai/new";
+
+/**
+ * Chats belong to one account, so after a switch the open claude.ai tabs go to a new chat instead of
+ * staying on a conversation of the previous account (which the new account cannot open).
+ * Other *.claude.ai pages are only reloaded.
+ */
+async function sendClaudeTabsToNewChat() {
   const tabs = await chrome.tabs.query({ url: ["https://claude.ai/*", "https://*.claude.ai/*"] });
-  await Promise.all(tabs.map((tab) => chrome.tabs.reload(tab.id).catch(() => {})));
+  await Promise.all(
+    tabs.map((tab) => {
+      const host = tab.url ? new URL(tab.url).hostname : "";
+      const done = host === "claude.ai" ? chrome.tabs.update(tab.id, { url: NEW_CHAT_URL }) : chrome.tabs.reload(tab.id);
+      return Promise.resolve(done).catch(() => {});
+    })
+  );
 }
 
 async function openClaude() {
@@ -286,7 +299,7 @@ async function openClaude() {
     await chrome.tabs.update(tab.id, { active: true });
     await chrome.windows.update(tab.windowId, { focused: true });
   } else {
-    await chrome.tabs.create({ url: "https://claude.ai/new" });
+    await chrome.tabs.create({ url: NEW_CHAT_URL });
   }
 }
 

@@ -46,7 +46,7 @@ SDK.
 | --- | --- |
 | `cookies` | Read and restore claude.ai session cookies — this is the mechanism that makes switching possible |
 | `storage` | Save the account profiles locally on your device |
-| `tabs` | Reload open claude.ai tabs after a switch so the new session takes effect |
+| `tabs` | Send open claude.ai tabs to a new chat after a switch so the new session takes effect |
 | Access to `claude.ai` and `anthropic.com` | The only domains whose cookies are read or written |
 
 ## Data retention and deletion
