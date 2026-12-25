@@ -229,5 +229,20 @@
   },
   "titleExportPlain": {
     "message": "Exportar sin contraseña"
+  },
+  "titleMenu": {
+    "message": "Más acciones"
+  },
+  "titleImport": {
+    "message": "Importar perfiles"
+  },
+  "labelImportPaste": {
+    "message": "Pega el contenido del archivo de exportación:"
+  },
+  "btnChooseFile": {
+    "message": "Elegir un archivo en su lugar (abre una pestaña)"
+  },
+  "btnDoImport": {
+    "message": "Importar"
   }
 }

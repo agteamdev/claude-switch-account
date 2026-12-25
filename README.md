@@ -58,10 +58,9 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | **↻ Refresh active account** | Re-saves the active account's cookies (handy after re-authenticating) |
 | **✎** | Edit a profile: name and color (the color tints the whole profile card) |
 | **🗑** | Remove a profile (asks for confirmation) |
-| **🗑 Remove all** | Remove every saved profile (asks for confirmation; your current claude.ai login is not affected) |
 | **Drag an account** | Reorder the list; the order is saved |
-| **◐ / ☀ / ☾** (header) | Theme: automatic (follows the system), light or dark; click to cycle |
-| **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox, Import opens in a tab |
+| **⋯** (header) | Menu: theme (automatic, light, dark), ⇩ Import, ⇧ Export, 🗑 Remove all |
+| **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox a file picker would close the popup, so Import asks you to paste the file's text (or to pick the file in a tab) |
 
 ### Adding a second account
 
@@ -76,7 +75,7 @@ UI translated through `chrome.i18n`, auto-selected from the browser language:
 
 🇬🇧 English (default) · 🇫🇷 Français · 🇩🇪 Deutsch · 🇪🇸 Español · 🇮🇹 Italiano · 🇵🇹 Português · 🇺🇦 Українська · 🇷🇺 Русский
 
-The popup follows the system light / dark theme (`prefers-color-scheme`). If your browser is set differently from the system, the button in the popup header switches between automatic, light and dark.
+The popup follows the system light / dark theme (`prefers-color-scheme`). If your browser is set differently from the system, the theme entry in the header menu (⋯) switches between automatic, light and dark.
 
 Adding a language = copy `_locales/en/messages.json` to `_locales/<code>/messages.json`. CI enforces that every locale carries exactly the same keys.
 

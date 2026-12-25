@@ -13,8 +13,14 @@
         <h1 data-i18n="appTitle"></h1>
       </div>
       <div class="tools">
-        <button id="theme" class="ghost icon-only"></button>
+        <button id="menu-btn" class="ghost icon-only" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"></button>
         <button id="open-claude" class="ghost icon-only" data-i18n-title="openClaude">↗</button>
+        <div id="menu" class="menu" role="menu" hidden>
+          <button id="theme" class="menu-item" role="menuitem"></button>
+          <button id="import" class="menu-item" role="menuitem" data-i18n="btnImport"></button>
+          <button id="export" class="menu-item" role="menuitem" data-i18n="btnExport"></button>
+          <button id="remove-all" class="menu-item menu-danger" role="menuitem" data-i18n="btnDeleteAll" hidden></button>
+        </div>
       </div>
     </header>
 
@@ -33,13 +39,9 @@
         <button id="refresh" class="ghost small" data-i18n="btnRefresh"></button>
         <button id="fresh" class="ghost small" data-i18n="btnFresh"></button>
       </div>
-      <div class="row">
-        <button id="import" class="ghost small" data-i18n="btnImport"></button>
-        <button id="export" class="ghost small" data-i18n="btnExport"></button>
-      </div>
-      <button id="remove-all" class="ghost small" data-i18n="btnDeleteAll" hidden></button>
-      <input id="import-file" type="file" accept="application/json,.json" hidden />
     </footer>
+
+    <input id="import-file" type="file" accept="application/json,.json" hidden />
 
     <section id="pw" class="pw" hidden>
       <label id="pw-label" for="pw-input"></label>
@@ -55,6 +57,11 @@
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <h2 id="modal-title"></h2>
         <p id="modal-text"></p>
+        <div id="modal-paste" hidden>
+          <label id="modal-paste-label" for="modal-paste-text"></label>
+          <textarea id="modal-paste-text" rows="6" spellcheck="false" autocomplete="off"></textarea>
+          <button id="modal-choose-file" class="ghost small" hidden></button>
+        </div>
         <div id="modal-fields" hidden>
           <label for="modal-name" data-i18n="labelName"></label>
           <input id="modal-name" type="text" maxlength="60" autocomplete="off" />

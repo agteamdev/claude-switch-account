@@ -229,5 +229,20 @@
   },
   "titleExportPlain": {
     "message": "Export without a password"
+  },
+  "titleMenu": {
+    "message": "More actions"
+  },
+  "titleImport": {
+    "message": "Import profiles"
+  },
+  "labelImportPaste": {
+    "message": "Paste the contents of the export file:"
+  },
+  "btnChooseFile": {
+    "message": "Choose a file instead (opens a tab)"
+  },
+  "btnDoImport": {
+    "message": "Import"
   }
 }

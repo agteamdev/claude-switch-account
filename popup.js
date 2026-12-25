@@ -289,6 +289,7 @@ pwEl.addEventListener("keydown", (e) => {
 });
 
 $("export").addEventListener("click", async () => {
+  closeMenu();
   if (busy) return;
   const password = await askPassword({ label: t("pwExportLabel"), repeat: true });
   if (password === null) return;
@@ -313,24 +314,12 @@ $("export").addEventListener("click", async () => {
   });
 });
 
-$("import").addEventListener("click", () => {
-  if (needsTabForImport) {
-    chrome.tabs.create({ url: chrome.runtime.getURL("popup.html#tab") });
-    window.close();
-    return;
-  }
-  importFileEl.click();
-});
-
-importFileEl.addEventListener("change", async () => {
-  const file = importFileEl.files?.[0];
-  importFileEl.value = "";
-  if (!file) return;
-
+/** Parses the export text, asks for the password when it is encrypted, and imports. */
+async function importFromText(text) {
   let data;
   try {
-    if (file.size > MAX_IMPORT_BYTES) throw new Error("too large");
-    data = JSON.parse(await file.text());
+    if (text.length > MAX_IMPORT_BYTES) throw new Error("too large");
+    data = JSON.parse(text);
   } catch {
     notify(t("errImportInvalid"));
     return;
@@ -348,6 +337,39 @@ importFileEl.addEventListener("change", async () => {
     notify(t("okImported", added, updated, skipped), true);
     return state;
   });
+}
+
+$("import").addEventListener("click", async () => {
+  closeMenu();
+  if (!needsTabForImport) {
+    importFileEl.click();
+    return;
+  }
+  // Firefox closes the toolbar popup when a file picker opens: paste the text here instead,
+  // or (second choice) pick the file in a tab.
+  const result = await openModal({
+    title: t("titleImport"),
+    okLabel: t("btnDoImport"),
+    paste: { label: t("labelImportPaste"), fileLabel: t("btnChooseFile") }
+  });
+  if (!result) return;
+  if (result.file) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("popup.html#tab") });
+    window.close();
+    return;
+  }
+  await importFromText(result.text);
+});
+
+importFileEl.addEventListener("change", async () => {
+  const file = importFileEl.files?.[0];
+  importFileEl.value = "";
+  if (!file) return;
+  if (file.size > MAX_IMPORT_BYTES) {
+    notify(t("errImportInvalid"));
+    return;
+  }
+  await importFromText(await file.text());
 });
 
 /* ------------------------------------------------------ drag to reorder --- */
@@ -413,6 +435,65 @@ listEl.addEventListener("dragend", async () => {
   });
 });
 
+/* ------------------------------------------------------------------ menu --- */
+
+const menuBtn = $("menu-btn");
+const menuEl = $("menu");
+
+function menuIcon() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: "14", height: "14", "aria-hidden": "true" })) svg.setAttribute(k, v);
+  for (const cx of [3, 8, 13]) {
+    const dot = document.createElementNS(NS, "circle");
+    for (const [k, v] of Object.entries({ cx, cy: "8", r: "1.4", fill: "currentColor" })) dot.setAttribute(k, v);
+    svg.append(dot);
+  }
+  return svg;
+}
+
+menuBtn.replaceChildren(menuIcon());
+menuBtn.title = t("titleMenu");
+menuBtn.setAttribute("aria-label", t("titleMenu"));
+
+function closeMenu() {
+  if (menuEl.hidden) return;
+  menuEl.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+
+function openMenu() {
+  menuEl.hidden = false;
+  menuBtn.setAttribute("aria-expanded", "true");
+  menuEl.querySelector(".menu-item:not([hidden]):not(:disabled)")?.focus();
+}
+
+menuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (menuEl.hidden) openMenu();
+  else closeMenu();
+});
+
+document.addEventListener("click", (e) => {
+  if (!menuEl.hidden && !menuEl.contains(e.target) && e.target !== menuBtn) closeMenu();
+});
+
+menuEl.addEventListener("keydown", (e) => {
+  const items = [...menuEl.querySelectorAll(".menu-item:not([hidden]):not(:disabled)")];
+  const at = items.indexOf(document.activeElement);
+  if (e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    closeMenu();
+    menuBtn.focus();
+  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    items[(at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
+  } else if (e.key === "Tab") {
+    closeMenu();
+  }
+});
+
 /* --------------------------------------------------------------- dialogs --- */
 
 // Native confirm() / prompt() are unreliable in extension popups (Firefox may show nothing and
@@ -427,6 +508,8 @@ const modalEl = $("modal");
 const modalName = $("modal-name");
 let modalResolve = null;
 let modalEdit = false;
+let modalPaste = false;
+const modalPasteText = $("modal-paste-text");
 let modalColor = null;
 let modalOpener = null;
 
@@ -455,7 +538,7 @@ function renderSwatches() {
  * Shows the dialog. Resolves with true (confirmed), { name, color } (edit form) or null (cancelled).
  * Confirmations focus "Cancel" first so a stray Enter never deletes anything.
  */
-function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
+function openModal({ title, text = "", okLabel, danger = false, edit = null, paste = null }) {
   if (modalResolve) closeModal(null);
   modalOpener = document.activeElement;
   $("modal-title").textContent = title;
@@ -464,6 +547,16 @@ function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
   textEl.hidden = !text;
 
   modalEdit = Boolean(edit);
+  modalPaste = Boolean(paste);
+  $("modal-paste").hidden = !paste;
+  if (paste) {
+    $("modal-paste-label").textContent = paste.label;
+    modalPasteText.value = "";
+    modalPasteText.classList.remove("invalid");
+    const choose = $("modal-choose-file");
+    choose.hidden = !paste.fileLabel;
+    choose.textContent = paste.fileLabel || "";
+  }
   $("modal-fields").hidden = !edit;
   if (edit) {
     modalName.value = edit.name;
@@ -477,8 +570,9 @@ function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
   ok.classList.toggle("danger", danger);
   ok.classList.toggle("primary", !danger);
 
+  document.documentElement.classList.add("modal-open");
   modalEl.hidden = false;
-  (edit ? modalName : $("modal-cancel")).focus();
+  (edit ? modalName : paste ? modalPasteText : $("modal-cancel")).focus();
   if (edit) modalName.select();
   return new Promise((resolve) => {
     modalResolve = resolve;
@@ -487,13 +581,25 @@ function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
 
 function closeModal(value) {
   modalEl.hidden = true;
+  document.documentElement.classList.remove("modal-open");
   const resolve = modalResolve;
   modalResolve = null;
   resolve?.(value);
   modalOpener?.focus?.();
 }
 
+$("modal-choose-file").addEventListener("click", () => closeModal({ file: true }));
+
 $("modal-ok").addEventListener("click", () => {
+  if (modalPaste) {
+    const pasted = modalPasteText.value.trim();
+    if (!pasted) {
+      modalPasteText.classList.add("invalid");
+      modalPasteText.focus();
+      return;
+    }
+    return closeModal({ text: pasted });
+  }
   if (!modalEdit) return closeModal(true);
   const name = modalName.value.trim();
   if (!name) {
@@ -520,7 +626,7 @@ modalEl.addEventListener("keydown", (e) => {
     $("modal-ok").click();
   } else if (e.key === "Tab") {
     // keep the focus inside the dialog
-    const focusable = [...modalEl.querySelectorAll("input, button")].filter((el) => !el.closest("[hidden]"));
+    const focusable = [...modalEl.querySelectorAll("input, textarea, button")].filter((el) => !el.closest("[hidden]"));
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (e.shiftKey && document.activeElement === first) {
@@ -534,6 +640,7 @@ modalEl.addEventListener("keydown", (e) => {
 });
 
 $("remove-all").addEventListener("click", async () => {
+  closeMenu();
   if (busy) return;
   const count = listEl.children.length;
   const ok = await openModal({
@@ -591,9 +698,8 @@ function applyTheme() {
   if (themeMode === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = themeMode;
   const label = t(`titleTheme${themeMode[0].toUpperCase()}${themeMode.slice(1)}`);
-  themeBtn.replaceChildren(themeIcon(themeMode));
+  themeBtn.replaceChildren(themeIcon(themeMode), document.createTextNode(label));
   themeBtn.title = label;
-  themeBtn.setAttribute("aria-label", label);
 }
 
 themeBtn.addEventListener("click", () => {

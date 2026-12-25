@@ -229,5 +229,20 @@
   },
   "titleExportPlain": {
     "message": "Экспорт без пароля"
+  },
+  "titleMenu": {
+    "message": "Дополнительные действия"
+  },
+  "titleImport": {
+    "message": "Импорт профилей"
+  },
+  "labelImportPaste": {
+    "message": "Вставьте содержимое файла экспорта:"
+  },
+  "btnChooseFile": {
+    "message": "Выбрать файл вместо этого (откроется вкладка)"
+  },
+  "btnDoImport": {
+    "message": "Импортировать"
   }
 }
