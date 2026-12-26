@@ -232,17 +232,5 @@
   },
   "titleMenu": {
     "message": "Додаткові дії"
-  },
-  "titleImport": {
-    "message": "Імпорт профілів"
-  },
-  "labelImportPaste": {
-    "message": "Вставте вміст файлу експорту:"
-  },
-  "btnChooseFile": {
-    "message": "Замість цього вибрати файл (відкриє вкладку)"
-  },
-  "btnDoImport": {
-    "message": "Імпортувати"
   }
 }

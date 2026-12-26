@@ -361,7 +361,6 @@ footer[hidden],
 button[hidden],
 .modal[hidden],
 .menu[hidden],
-#modal-paste[hidden],
 #modal-fields[hidden],
 #modal-text[hidden] { display: none; }
 
@@ -493,25 +492,3 @@ button[hidden],
 
 .menu-item:disabled { opacity: 0.5; cursor: default; }
 .menu-danger { color: var(--warn-text); }
-
-/* --- import by pasting (Firefox popups close when a file picker opens) --- */
-
-#modal-paste {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-#modal-paste-text {
-  min-height: 110px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font: 11px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  resize: vertical;
-}
-
-#modal-paste-text:focus { outline: none; border-color: var(--accent); }
-#modal-paste-text.invalid { border-color: var(--danger); }

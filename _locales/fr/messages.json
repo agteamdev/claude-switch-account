@@ -232,17 +232,5 @@
   },
   "titleMenu": {
     "message": "Plus d'actions"
-  },
-  "titleImport": {
-    "message": "Importer des profils"
-  },
-  "labelImportPaste": {
-    "message": "Collez le contenu du fichier d'export :"
-  },
-  "btnChooseFile": {
-    "message": "Choisir un fichier à la place (ouvre un onglet)"
-  },
-  "btnDoImport": {
-    "message": "Importer"
   }
 }

@@ -314,12 +314,25 @@ $("export").addEventListener("click", async () => {
   });
 });
 
-/** Parses the export text, asks for the password when it is encrypted, and imports. */
-async function importFromText(text) {
+$("import").addEventListener("click", () => {
+  closeMenu();
+  if (needsTabForImport) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("popup.html#tab") });
+    window.close();
+    return;
+  }
+  importFileEl.click();
+});
+
+importFileEl.addEventListener("change", async () => {
+  const file = importFileEl.files?.[0];
+  importFileEl.value = "";
+  if (!file) return;
+
   let data;
   try {
-    if (text.length > MAX_IMPORT_BYTES) throw new Error("too large");
-    data = JSON.parse(text);
+    if (file.size > MAX_IMPORT_BYTES) throw new Error("too large");
+    data = JSON.parse(await file.text());
   } catch {
     notify(t("errImportInvalid"));
     return;
@@ -337,39 +350,6 @@ async function importFromText(text) {
     notify(t("okImported", added, updated, skipped), true);
     return state;
   });
-}
-
-$("import").addEventListener("click", async () => {
-  closeMenu();
-  if (!needsTabForImport) {
-    importFileEl.click();
-    return;
-  }
-  // Firefox closes the toolbar popup when a file picker opens: paste the text here instead,
-  // or (second choice) pick the file in a tab.
-  const result = await openModal({
-    title: t("titleImport"),
-    okLabel: t("btnDoImport"),
-    paste: { label: t("labelImportPaste"), fileLabel: t("btnChooseFile") }
-  });
-  if (!result) return;
-  if (result.file) {
-    chrome.tabs.create({ url: chrome.runtime.getURL("popup.html#tab") });
-    window.close();
-    return;
-  }
-  await importFromText(result.text);
-});
-
-importFileEl.addEventListener("change", async () => {
-  const file = importFileEl.files?.[0];
-  importFileEl.value = "";
-  if (!file) return;
-  if (file.size > MAX_IMPORT_BYTES) {
-    notify(t("errImportInvalid"));
-    return;
-  }
-  await importFromText(await file.text());
 });
 
 /* ------------------------------------------------------ drag to reorder --- */
@@ -508,8 +488,6 @@ const modalEl = $("modal");
 const modalName = $("modal-name");
 let modalResolve = null;
 let modalEdit = false;
-let modalPaste = false;
-const modalPasteText = $("modal-paste-text");
 let modalColor = null;
 let modalOpener = null;
 
@@ -538,7 +516,7 @@ function renderSwatches() {
  * Shows the dialog. Resolves with true (confirmed), { name, color } (edit form) or null (cancelled).
  * Confirmations focus "Cancel" first so a stray Enter never deletes anything.
  */
-function openModal({ title, text = "", okLabel, danger = false, edit = null, paste = null }) {
+function openModal({ title, text = "", okLabel, danger = false, edit = null }) {
   if (modalResolve) closeModal(null);
   modalOpener = document.activeElement;
   $("modal-title").textContent = title;
@@ -547,16 +525,6 @@ function openModal({ title, text = "", okLabel, danger = false, edit = null, pas
   textEl.hidden = !text;
 
   modalEdit = Boolean(edit);
-  modalPaste = Boolean(paste);
-  $("modal-paste").hidden = !paste;
-  if (paste) {
-    $("modal-paste-label").textContent = paste.label;
-    modalPasteText.value = "";
-    modalPasteText.classList.remove("invalid");
-    const choose = $("modal-choose-file");
-    choose.hidden = !paste.fileLabel;
-    choose.textContent = paste.fileLabel || "";
-  }
   $("modal-fields").hidden = !edit;
   if (edit) {
     modalName.value = edit.name;
@@ -572,7 +540,7 @@ function openModal({ title, text = "", okLabel, danger = false, edit = null, pas
 
   document.documentElement.classList.add("modal-open");
   modalEl.hidden = false;
-  (edit ? modalName : paste ? modalPasteText : $("modal-cancel")).focus();
+  (edit ? modalName : $("modal-cancel")).focus();
   if (edit) modalName.select();
   return new Promise((resolve) => {
     modalResolve = resolve;
@@ -588,18 +556,7 @@ function closeModal(value) {
   modalOpener?.focus?.();
 }
 
-$("modal-choose-file").addEventListener("click", () => closeModal({ file: true }));
-
 $("modal-ok").addEventListener("click", () => {
-  if (modalPaste) {
-    const pasted = modalPasteText.value.trim();
-    if (!pasted) {
-      modalPasteText.classList.add("invalid");
-      modalPasteText.focus();
-      return;
-    }
-    return closeModal({ text: pasted });
-  }
   if (!modalEdit) return closeModal(true);
   const name = modalName.value.trim();
   if (!name) {
@@ -626,7 +583,7 @@ modalEl.addEventListener("keydown", (e) => {
     $("modal-ok").click();
   } else if (e.key === "Tab") {
     // keep the focus inside the dialog
-    const focusable = [...modalEl.querySelectorAll("input, textarea, button")].filter((el) => !el.closest("[hidden]"));
+    const focusable = [...modalEl.querySelectorAll("input, button")].filter((el) => !el.closest("[hidden]"));
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (e.shiftKey && document.activeElement === first) {

@@ -60,7 +60,7 @@ Load the folder directly (**Load unpacked** in Chrome, **Load Temporary Add-on�
 | **🗑** | Remove a profile (asks for confirmation) |
 | **Drag an account** | Reorder the list; the order is saved |
 | **⋯** (header) | Menu: theme (automatic, light, dark), ⇩ Import, ⇧ Export, 🗑 Remove all |
-| **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox a file picker would close the popup, so Import asks you to paste the file's text (or to pick the file in a tab) |
+| **⇩ Import / ⇧ Export** | Export saves all accounts to a JSON file, optionally encrypted with a password; import merges such a file into the list (a session already saved is only replaced by a newer one) and asks for the password when the file is encrypted. On Firefox, Import opens in a tab |
 
 ### Adding a second account
 

@@ -232,17 +232,5 @@
   },
   "titleMenu": {
     "message": "Weitere Aktionen"
-  },
-  "titleImport": {
-    "message": "Profile importieren"
-  },
-  "labelImportPaste": {
-    "message": "Füge den Inhalt der Exportdatei ein:"
-  },
-  "btnChooseFile": {
-    "message": "Stattdessen eine Datei wählen (öffnet einen Tab)"
-  },
-  "btnDoImport": {
-    "message": "Importieren"
   }
 }
